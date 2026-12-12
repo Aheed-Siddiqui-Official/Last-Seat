@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
@@ -101,26 +101,7 @@
       <div class="metric"><b>36</b><small>SEATS PER SCREENING</small></div>
       <div class="metric"><b>4</b><small>MAX SEATS PER BOOKING</small></div>
     </div>
-    <h3>Problem statement</h3>
-    <p>When several visitors try to reserve the same seat at nearly the same time, a naive application can confirm the seat twice or save only part of a multi-seat reservation. This project uses a relational database transaction, a row lock, and a uniqueness constraint to prevent that outcome.</p>
-    <h3>Objectives</h3>
-    <div class="two-col">
-      <div class="tile"><strong>Demonstrate ACID</strong><p>Connect Atomicity, Consistency, Isolation, and Durability to observable booking behavior and database operations.</p></div>
-      <div class="tile"><strong>Build a complete web flow</strong><p>Provide showtime selection, a visual seat map, name entry, validation, booking confirmation, and refreshed availability.</p></div>
-      <div class="tile"><strong>Deploy for review</strong><p>Run as a Node.js web service with managed PostgreSQL on Render and provide a shareable public URL.</p></div>
-      <div class="tile"><strong>Keep scope teachable</strong><p>Use a small schema and a few API routes without payment processing, accounts, or unnecessary infrastructure.</p></div>
-    </div>
-    <h3>Project boundaries</h3>
-    <p>The event is fictional and fan-made. The displayed price is an estimate only; the application does not charge money, issue official tickets, manage user accounts, or authenticate attendees.</p>
-    <div class="footer"><span>CS-575 / Web Technologies</span><b>02</b></div>
-  </section>
-
-  <section class="page">
-    <div class="running"><b>02 / Scope and requirements</b><span>Product behavior</span></div>
-    <p class="eyebrow">Users and requirements</p>
-    <h2>What the system does</h2>
-    <p class="deck">The application supports a single public booking workflow with three fixed showtimes.</p>
-    <h3>Primary user journey</h3>
+    
     <div class="flow"><span>Open screening</span><i>&gt;</i><span>Choose showtime</span><i>&gt;</i><span>Select seats</span><i>&gt;</i><span>Enter name</span><i>&gt;</i><span>Confirm booking</span></div>
     <h3>Functional requirements</h3>
     <table>
@@ -141,14 +122,13 @@
     <div class="two-col">
       <div class="tile"><strong>Seat identity</strong><p>A seat is unique within one showtime. The same seat label may be booked for a different showtime.</p></div>
       <div class="tile"><strong>Seat limit</strong><p>A reservation can include up to four distinct seats. Duplicate seat codes are removed before validation.</p></div>
-      <div class="tile"><strong>Display price</strong><p>The interface estimates USD 14 per seat. No payment is collected and no financial record is written.</p></div>
-      <div class="tile"><strong>Demo mode</strong><p>Without DATABASE_URL, the app uses memory storage. Those bookings reset when the Node process restarts.</p></div>
     </div>
-    <div class="footer"><span>CS-575 / Web Technologies</span><b>03</b></div>
+<p>This fictional event displays an estimated USD 14 per seat. The prototype has no payments, official tickets, user accounts or cancellations.</p>
+    <div class="footer"><span>CS-575 / Web Technologies</span><b>02</b></div>
   </section>
 
   <section class="page">
-    <div class="running"><b>03 / Technical design</b><span>Architecture and interface</span></div>
+    <div class="running"><b>02 / Technical design</b><span>Architecture and interface</span></div>
     <p class="eyebrow">System architecture</p>
     <h2>Small stack, clear boundaries</h2>
     <p class="deck">The browser owns presentation and interaction; the Express server owns validation and transaction rules; PostgreSQL owns persistent booking state.</p>
@@ -178,55 +158,29 @@
   "attendee": "Sample Guest",
   "seats": ["B2", "B3"]
 }</pre>
-    <p class="small">The server returns a generic HTTP 500 response for unexpected internal errors and logs the error server-side.</p>
-    <div class="footer"><span>CS-575 / Web Technologies</span><b>04</b></div>
+    <h3>Interface and accessibility</h3>
+    <ul>
+      <li>Responsive glass-panel layout with high-contrast accent actions and visible seat states.</li>
+      <li>Distinct labels for available, selected, and reserved seats; keyboard focus outlines on interactive controls.</li>
+      <li>Accessible seat names and pressed/disabled state attributes for assistive technology.</li>
+      <li>Live status region announces reservation feedback; reduced-motion preferences are respected.</li>
+    </ul>
+    <div class="footer"><span>CS-575 / Web Technologies</span><b>03</b></div>
   </section>
 
   <section class="page">
-    <div class="running"><b>04 / Data design</b><span>PostgreSQL model</span></div>
-    <p class="eyebrow">Persistence model</p>
-    <h2>Two tables, one ownership rule</h2>
-    <p class="deck">The schema is created by the server at startup when DATABASE_URL is configured. Seed rows are inserted idempotently.</p>
-    <h3>showtimes</h3>
-    <table>
-      <thead><tr><th>Column</th><th>Type</th><th>Rule / purpose</th></tr></thead>
-      <tbody>
-        <tr><td><code>id</code></td><td>TEXT</td><td>Primary key; matinee, prime, or late.</td></tr>
-        <tr><td><code>label</code></td><td>TEXT</td><td>Human-readable showtime name.</td></tr>
-        <tr><td><code>time_label</code></td><td>TEXT</td><td>Displayed local time such as 16:30.</td></tr>
-        <tr><td><code>capacity</code></td><td>INTEGER</td><td>Must be greater than zero; currently 36 per screening.</td></tr>
-      </tbody>
-    </table>
-    <h3>bookings</h3>
-    <table>
-      <thead><tr><th>Column</th><th>Type</th><th>Rule / purpose</th></tr></thead>
-      <tbody>
-        <tr><td><code>id</code></td><td>BIGSERIAL</td><td>Primary key for each booked seat row.</td></tr>
-        <tr><td><code>booking_ref</code></td><td>UUID</td><td>Shared reference for all seats in one request.</td></tr>
-        <tr><td><code>showtime_id</code></td><td>TEXT</td><td>Foreign key to showtimes.</td></tr>
-        <tr><td><code>seat_code</code></td><td>TEXT</td><td>Seat label such as A1 or F6.</td></tr>
-        <tr><td><code>attendee</code></td><td>TEXT</td><td>Validated booking name, 2-50 characters.</td></tr>
-        <tr><td><code>created_at</code></td><td>TIMESTAMPTZ</td><td>Database-generated booking timestamp.</td></tr>
-      </tbody>
-    </table>
-    <div class="callout"><strong>Key database constraint:</strong> <code>UNIQUE (showtime_id, seat_code)</code> ensures one reservation row at most for each seat on each showtime. It still permits A1 at Matinee and A1 at Prime time.</div>
-    <h3>Transaction sequence</h3>
-    <div class="flow"><span>Validate request</span><i>&gt;</i><span>BEGIN</span><i>&gt;</i><span>Lock showtime</span><i>&gt;</i><span>Check seats</span><i>&gt;</i><span>Insert all</span><i>&gt;</i><span>COMMIT</span></div>
-    <p>If the showtime is invalid, a seat has already been booked, or an insert fails, the transaction is rolled back and no partial multi-seat booking is retained. The showtime row lock serializes booking attempts for the same screening.</p>
-    <h3>Relationship</h3>
-    <p><code>showtimes (1) ---- (many) bookings</code>. Each row in <code>bookings</code> represents one seat, while a shared <code>booking_ref</code> groups seats reserved together.</p>
-    <div class="footer"><span>CS-575 / Web Technologies</span><b>05</b></div>
-  </section>
-
-  <section class="page">
-    <div class="running"><b>05 / ACID behavior</b><span>Transaction properties</span></div>
+    <div class="running"><b>03 / ACID behavior</b><span>Transaction properties</span></div>
     <p class="eyebrow">Database concepts</p>
     <h2>ACID, made observable</h2>
-    <p class="deck">The central learning outcome is connecting transaction guarantees to real ticket inventory behavior.</p>
+<p class="deck">Each screening has its own seat inventory. PostgreSQL keeps every group booking together, even when guests try to reserve the same seats at once.</p>
+<h3>PostgreSQL data model</h3><div class="two-col"><div class="tile"><strong>showtimes</strong><p>One row per screening stores its ID, label, local time and positive capacity.</p></div><div class="tile"><strong>bookings</strong><p>Each seat row stores an ID, showtime foreign key, seat code, attendee and timestamp. A shared UUID groups seats in one reservation.</p></div></div>
+<div class="callout"><code>UNIQUE (showtime_id, seat_code)</code> allows A1 at different showtimes but prevents two guests from reserving it for the same screening.</div>
+    <h3>Transaction sequence</h3>
+    <div class="flow"><span>Validate request</span><i>&gt;</i><span>BEGIN</span><i>&gt;</i><span>Lock showtime</span><i>&gt;</i><span>Check seats</span><i>&gt;</i><span>Insert all</span><i>&gt;</i><span>COMMIT</span></div>
     <table>
       <thead><tr><th>Property</th><th>Implementation in this project</th><th>How to demonstrate</th></tr></thead>
       <tbody>
-        <tr><td><strong>Atomicity</strong></td><td>All seats in one request are inserted inside a single BEGIN/COMMIT transaction. Errors trigger ROLLBACK.</td><td>Reserve multiple seats as one request. The transaction is designed so a failed insert cannot leave a partial booking.</td></tr>
+<tr><td><strong>Atomicity</strong></td><td>All seats are saved in one transaction. Any failure triggers rollback.</td><td>Request a free seat with a reserved one. The free seat must stay available.</td></tr>
         <tr><td><strong>Consistency</strong></td><td>Server checks valid showtime, attendee length, 1-4 valid seats; database checks positive capacity, foreign key, and unique showtime-seat pair.</td><td>Try invalid input or inspect the unique constraint. Invalid state is rejected rather than committed.</td></tr>
         <tr><td><strong>Isolation</strong></td><td><code>SELECT ... FOR UPDATE</code> locks a showtime row during check-and-insert; a unique constraint is a final race-condition guard.</td><td>Submit the same seat from two browser windows. One should succeed and the competing request should return HTTP 409.</td></tr>
         <tr><td><strong>Durability</strong></td><td>After COMMIT, booking rows are stored in Render PostgreSQL rather than process memory.</td><td>Book a seat, refresh or restart the web service, then confirm the seat remains reserved.</td></tr>
@@ -239,31 +193,15 @@
       <div class="tile"><strong>Unexpected database error</strong><p>Attempts rollback, releases the pooled client, logs the underlying error, and returns a generic HTTP 500 response.</p></div>
       <div class="tile"><strong>Startup failure</strong><p>If database initialization fails, the server logs the error and exits instead of reporting a false healthy state.</p></div>
     </div>
-    <div class="callout"><strong>Important distinction:</strong> local demo mode mirrors the user flow but uses in-memory storage; it cannot demonstrate durable commits. Use the deployed PostgreSQL mode for persistence and database-isolation demonstrations.</div>
-    <div class="footer"><span>CS-575 / Web Technologies</span><b>06</b></div>
+    <div class="footer"><span>CS-575 / Web Technologies</span><b>04</b></div>
   </section>
 
   <section class="page">
-    <div class="running"><b>06 / Experience and assurance</b><span>Interface, safety, testing</span></div>
-    <p class="eyebrow">Quality attributes</p>
-    <h2>Designed to be tested</h2>
-    <p class="deck">A green cinematic visual system makes the event recognizable while keeping the seat map and booking controls usable.</p>
-    <h3>Interface and accessibility</h3>
-    <ul>
-      <li>Responsive glass-panel layout with high-contrast accent actions and visible seat states.</li>
-      <li>Distinct labels for available, selected, and reserved seats; keyboard focus outlines on interactive controls.</li>
-      <li>Accessible seat names and pressed/disabled state attributes for assistive technology.</li>
-      <li>Live status region announces reservation feedback; reduced-motion preferences are respected.</li>
-      <li>Locally hosted user-provided artwork is resized for the hero and page background; no movie image download is required at runtime.</li>
-    </ul>
-    <h3>Security and privacy</h3>
-    <ul>
-      <li>Database credentials are provided by server-side <code>DATABASE_URL</code>; never expose them in browser JavaScript or commit them to source control.</li>
-      <li>SQL queries use parameters for request data; Express JSON body size is limited to 10 KB.</li>
-      <li>Only the attendee name and seat reservation are collected. No payment, email, password, or account details are processed.</li>
-      <li>Use test names for a classroom demonstration. This prototype does not implement authentication, rate limiting, or a customer-facing cancellation flow.</li>
-    </ul>
-    <h3>Verification completed</h3>
+<div class="running"><b>04 / Testing and deployment</b><span>Operations</span></div>
+    <p class="eyebrow">Run and maintain</p>
+    <h2>From local run to live demo</h2>
+<p class="deck">Local demo mode stores bookings in memory. Use PostgreSQL to test concurrent reservations and confirm that bookings survive a restart.</p>
+<h3>Verification results</h3>
     <table>
       <thead><tr><th>Check</th><th>Result</th></tr></thead>
       <tbody>
@@ -274,20 +212,7 @@
         <tr><td>Live database concurrency</td><td>Repeat the two-window collision test against the public service for a production-database demonstration.</td></tr>
       </tbody>
     </table>
-    <div class="warning"><strong>Testing note:</strong> the successful concurrent-request test performed during development used demo memory mode. Render logs confirm PostgreSQL mode, but the live database concurrency scenario should be retested after deployment.</div>
-    <div class="footer"><span>CS-575 / Web Technologies</span><b>07</b></div>
-  </section>
-
-  <section class="page">
-    <div class="running"><b>07 / Deployment and next steps</b><span>Operations</span></div>
-    <p class="eyebrow">Run and maintain</p>
-    <h2>From local run to live demo</h2>
-    <p class="deck">The same Node application supports a no-setup local demonstration and a persistent Render deployment.</p>
-    <h3>Local development</h3>
-    <pre>npm install
-npm start
-# Open http://localhost:3000</pre>
-    <p>Node.js 20 or newer is required. Without <code>DATABASE_URL</code>, the app uses memory mode and bookings reset whenever the process restarts.</p>
+<p>On Node.js 20+, run <code>npm install</code> and <code>npm start</code>. Open <code>http://localhost:3000</code>. Without <code>DATABASE_URL</code>, bookings reset on restart.</p>
     <h3>Render deployment</h3>
     <table>
       <thead><tr><th>Setting</th><th>Value</th></tr></thead>
@@ -301,22 +226,11 @@ npm start
         <tr><td>Public application</td><td><code>https://last-seat-ef44.onrender.com</code></td></tr>
       </tbody>
     </table>
-    <p>Place the web service and database in the same Render region and use the internal URL. The server creates tables and seeds showtimes during startup. The external URL is for tools such as DBeaver; keep all connection URLs secret.</p>
-    <h3>Current limitations</h3>
-    <ul>
-      <li>One fictional event, three fixed showtimes, six-by-six seat map, and no administrative interface.</li>
-      <li>No account system, email confirmation, payment processing, refunds, or cancellation UI.</li>
-      <li>The USD 14 per-seat amount is illustrative, not a transaction.</li>
-      <li>Free Render web services may spin down when idle. The current Render database dashboard indicates the free database is scheduled to expire on January 12, 2027; verify the dashboard and upgrade or export data before expiry if needed.</li>
-    </ul>
-    <h3>Suggested future enhancements</h3>
-    <div class="roadmap">
-      <p><strong>Operations:</strong> event and showtime administration, capacity controls, and booking cancellation.</p>
-      <p><strong>Customer experience:</strong> email confirmation, booking lookup, and accessible seat-map improvements.</p>
-      <p><strong>Reliability:</strong> PostgreSQL integration tests, schema migrations, and backup/restore procedure.</p>
-      <p><strong>Production readiness:</strong> authentication, rate limiting, audit trail, payments, and observability.</p>
-    </div>
-    <div class="footer"><span>CS-575 / Web Technologies</span><b>08</b></div>
+    <p>Keep both services in the same region. The server creates tables and seeds showtimes at startup.</p>
+<h3>Security and privacy</h3><p>SQL queries use parameters and JSON requests are limited to 10 KB. Keep credentials on the server. Use test names because the prototype lacks authentication and rate limiting.</p>
+<div class="warning">Check the Render dashboard before the reported database expiry on January 12, 2027. Export any data you need or upgrade before expiry.</div>
+    <div class="footer"><span>CS-575 / Web Technologies</span><b>05</b></div>
   </section>
 </body>
 </html>
+
