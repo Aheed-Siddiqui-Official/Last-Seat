@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Last Seat Cinema | Project Specification</title>
+  <style>
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    html, body { margin: 0; padding: 0; background: #dce2dc; color: #172019; font-family: "Segoe UI", Arial, sans-serif; }
+    body { font-size: 9.2pt; line-height: 1.43; }
+    .page { width: 210mm; height: 297mm; position: relative; overflow: hidden; padding: 17mm 17mm 16mm; margin: 0 auto 8mm; background: #f7f8f4; page-break-after: always; break-after: page; }
+    .page:last-child { page-break-after: auto; break-after: auto; }
+    .cover { padding: 0; color: #f5f8f1; background: #0c140e; }
+    .cover-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .46; }
+    .cover-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6,13,8,.97) 0%, rgba(7,17,9,.85) 48%, rgba(7,17,9,.25) 100%), linear-gradient(0deg, rgba(6,13,8,.96), transparent 68%); }
+    .cover-accent { position: absolute; left: 17mm; top: 0; width: 2mm; height: 100%; background: #a9ec70; }
+    .cover-content { position: absolute; inset: 0; padding: 24mm 22mm 20mm 25mm; display: flex; flex-direction: column; }
+    .brand { display: flex; align-items: center; gap: 9px; color: #d7edc9; font-size: 8pt; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+    .brand-mark { width: 11mm; height: 11mm; display: grid; place-items: center; border: 1px solid #a9ec70; color: #a9ec70; font-size: 12pt; font-weight: 800; }
+    .cover-kicker { margin: 54mm 0 5mm; color: #b7e994; font-size: 9pt; font-weight: 700; letter-spacing: 2.4px; text-transform: uppercase; }
+    .cover h1 { margin: 0; color: #fff; font-size: 46pt; line-height: .96; letter-spacing: .3px; }
+    .cover h1 span { color: #a9ec70; }
+    .cover-subtitle { max-width: 125mm; margin: 8mm 0 0; color: #d7dfd3; font-size: 15pt; line-height: 1.35; }
+    .cover-rule { width: 36mm; height: 1px; margin: 10mm 0; background: #a9ec70; }
+    .cover-description { max-width: 120mm; color: #c0c9bd; font-size: 10pt; }
+    .cover-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm 15mm; margin-top: auto; padding: 8mm 0 9mm; border-top: 1px solid rgba(220,240,210,.32); }
+    .cover-meta div { display: flex; flex-direction: column; gap: 1.5mm; }
+    .cover-meta small { color: #a9ec70; font-size: 7pt; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; }
+    .cover-meta strong { color: #f4f6f1; font-size: 10pt; font-weight: 600; }
+    .cover-footer { display: flex; justify-content: space-between; color: #aeb8ac; font-size: 7.5pt; letter-spacing: 1px; text-transform: uppercase; }
+    .running { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7mm; padding-bottom: 3mm; border-bottom: 1px solid #d5ded2; color: #526451; font-size: 7pt; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
+    .running b { color: #263d28; }
+    .page h2 { margin: 0 0 2mm; color: #1b2b1d; font-size: 24pt; line-height: 1.08; }
+    .deck { margin: 0 0 7mm; color: #667366; font-size: 10pt; }
+    h3 { margin: 5mm 0 2mm; color: #2b5832; font-size: 12pt; }
+    p { margin: 0 0 3mm; }
+    .eyebrow { margin: 0 0 2mm; color: #668b57; font-size: 7pt; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; }
+    .callout { margin: 4mm 0; padding: 4mm 5mm; border-left: 1.2mm solid #83bd60; background: #e9f1e4; color: #344734; }
+    .callout strong { color: #214728; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+    .roadmap { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 6mm; color: #566256; font-size: 7.8pt; }
+    .roadmap p { margin: 0; padding: 2mm 0; border-top: 1px solid #dfe6dc; }
+    .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+    .tile { padding: 4mm; border: 1px solid #d9e2d5; background: #fff; }
+    .tile strong { display: block; margin-bottom: 1.5mm; color: #2d6038; font-size: 10pt; }
+    .tile p { margin: 0; color: #566256; font-size: 8.2pt; }
+    .tag { display: inline-block; margin: 0 1mm 1mm 0; padding: 1mm 2mm; border: 1px solid #d3e2ca; background: #edf5e8; color: #3a6237; font-size: 7.3pt; font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; background: #fff; font-size: 8pt; }
+    th { padding: 2.4mm 2.5mm; background: #274c2e; color: #f4f8ef; text-align: left; font-size: 7.3pt; letter-spacing: .4px; }
+    td { padding: 2.1mm 2.5mm; border-bottom: 1px solid #e1e7de; vertical-align: top; }
+    tr:nth-child(even) td { background: #f0f4ed; }
+    code, pre { font-family: Consolas, "Courier New", monospace; }
+    code { color: #285632; font-size: .94em; }
+    pre { margin: 2mm 0 4mm; padding: 3.2mm; overflow: hidden; background: #17231a; color: #e3eedf; font-size: 7.3pt; line-height: 1.36; white-space: pre-wrap; }
+    .flow { display: flex; align-items: center; gap: 2mm; margin: 4mm 0; }
+    .flow span { flex: 1; padding: 3mm 1.5mm; border: 1px solid #d4dfd0; background: #fff; color: #36573a; text-align: center; font-size: 7.2pt; font-weight: 600; }
+    .flow i { color: #76a953; font-size: 12pt; font-style: normal; }
+    .metric { padding: 3mm; background: #1d3421; color: #eff7eb; text-align: center; }
+    .metric b { display: block; color: #a9ec70; font-size: 17pt; }
+    .metric small { font-size: 7pt; }
+    .small { color: #667166; font-size: 7.5pt; }
+    .footer { position: absolute; right: 17mm; bottom: 8mm; left: 17mm; display: flex; justify-content: space-between; padding-top: 2.5mm; border-top: 1px solid #d5ded2; color: #788477; font-size: 7pt; }
+    .footer b { color: #456243; }
+    .check { color: #397344; font-weight: 700; }
+    .warning { padding: 3mm 4mm; border: 1px solid #e5d7a8; background: #fbf6df; color: #695b2d; font-size: 8pt; }
+    .muted { color: #687368; }
+    @media screen { .page { box-shadow: 0 8px 26px rgba(0,0,0,.14); } }
+    @media print { html, body { width: 210mm; background: #fff; } .page { margin: 0; box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <section class="page cover">
+    <img class="cover-art" src="public/images/avengers-team-3x.jpg" alt="" />
+    <div class="cover-shade"></div><div class="cover-accent"></div>
+    <div class="cover-content">
+      <div class="brand"><span class="brand-mark">LS</span><span>Last Seat Cinema<br /><small style="font-size:6.5pt;letter-spacing:1px;color:#aab8a7">WEB TECHNOLOGIES PROJECT</small></span></div>
+      <p class="cover-kicker">Course project specification / CS-575</p>
+      <h1>LAST SEAT<br /><span>DOOMSDAY</span></h1>
+      <p class="cover-subtitle">A cinematic ticket reservation system demonstrating ACID transactions with PostgreSQL</p>
+      <div class="cover-rule"></div>
+      <p class="cover-description">A full-stack web application where a seat reservation is committed safely, persisted reliably, and protected against competing bookings.</p>
+      <div class="cover-meta">
+        <div><small>Course title</small><strong>Web Technologies</strong></div>
+        <div><small>Course number</small><strong>CS-575</strong></div>
+        <div><small>Instructor</small><strong>Sir Sami ul Huda</strong></div>
+        <div><small>Student</small><strong>Muhammad Aheed Siddiqui</strong></div>
+      </div>
+      <div class="cover-footer"><span>Project specification</span><span>December 2026</span></div>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="running"><b>01 / Project overview</b><span>Last Seat Cinema</span></div>
+    <p class="eyebrow">Executive summary</p>
+    <h2>One seat. One valid booking.</h2>
+    <p class="deck">Last Seat Cinema is a compact full-stack ticket reservation project built to make ACID database behavior visible through a familiar booking experience.</p>
+    <div class="callout"><strong>Project idea.</strong> Reserve one to four seats for a fictional Doomsday screening. The server validates the request, checks seat availability inside a PostgreSQL transaction, and confirms the reservation only after the transaction commits.</div>
+    <div class="three-col">
+      <div class="metric"><b>3</b><small>SCREENINGS</small></div>
+      <div class="metric"><b>36</b><small>SEATS PER SCREENING</small></div>
+      <div class="metric"><b>4</b><small>MAX SEATS PER BOOKING</small></div>
+    </div>
+    <h3>Problem statement</h3>
+    <p>When several visitors try to reserve the same seat at nearly the same time, a naive application can confirm the seat twice or save only part of a multi-seat reservation. This project uses a relational database transaction, a row lock, and a uniqueness constraint to prevent that outcome.</p>
+    <h3>Objectives</h3>
+    <div class="two-col">
+      <div class="tile"><strong>Demonstrate ACID</strong><p>Connect Atomicity, Consistency, Isolation, and Durability to observable booking behavior and database operations.</p></div>
+      <div class="tile"><strong>Build a complete web flow</strong><p>Provide showtime selection, a visual seat map, name entry, validation, booking confirmation, and refreshed availability.</p></div>
+      <div class="tile"><strong>Deploy for review</strong><p>Run as a Node.js web service with managed PostgreSQL on Render and provide a shareable public URL.</p></div>
+      <div class="tile"><strong>Keep scope teachable</strong><p>Use a small schema and a few API routes without payment processing, accounts, or unnecessary infrastructure.</p></div>
+    </div>
+    <h3>Project boundaries</h3>
+    <p>The event is fictional and fan-made. The displayed price is an estimate only; the application does not charge money, issue official tickets, manage user accounts, or authenticate attendees.</p>
+    <div class="footer"><span>CS-575 / Web Technologies</span><b>02</b></div>
+  </section>
+
+  <section class="page">
+    <div class="running"><b>02 / Scope and requirements</b><span>Product behavior</span></div>
+    <p class="eyebrow">Users and requirements</p>
+    <h2>What the system does</h2>
+    <p class="deck">The application supports a single public booking workflow with three fixed showtimes.</p>
+    <h3>Primary user journey</h3>
+    <div class="flow"><span>Open screening</span><i>&gt;</i><span>Choose showtime</span><i>&gt;</i><span>Select seats</span><i>&gt;</i><span>Enter name</span><i>&gt;</i><span>Confirm booking</span></div>
+    <h3>Functional requirements</h3>
+    <table>
+      <thead><tr><th>ID</th><th>Requirement</th><th>Acceptance behavior</th></tr></thead>
+      <tbody>
+        <tr><td>FR-01</td><td>Showtime listing</td><td>Show Matinee 16:30, Prime time 19:15, and Late show 22:00 with remaining seats.</td></tr>
+        <tr><td>FR-02</td><td>Seat map</td><td>Display 36 seats per showtime in six rows, A-F, and six columns, 1-6.</td></tr>
+        <tr><td>FR-03</td><td>Seat selection</td><td>Allow selecting available seats, show selected seats, and disable reserved seats.</td></tr>
+        <tr><td>FR-04</td><td>Reservation input</td><td>Require a 2-50 character attendee name and 1-4 valid seat codes.</td></tr>
+        <tr><td>FR-05</td><td>Atomic booking</td><td>Save all seats in one request together or roll the transaction back.</td></tr>
+        <tr><td>FR-06</td><td>Conflict response</td><td>Reject a seat already claimed by another request with HTTP 409.</td></tr>
+        <tr><td>FR-07</td><td>Confirmation</td><td>Return a booking reference and selected seats after successful commit.</td></tr>
+        <tr><td>FR-08</td><td>Refresh availability</td><td>Refresh showtime counts and reserved-seat state after a booking.</td></tr>
+        <tr><td>FR-09</td><td>Runtime mode</td><td>Expose whether the service is running with PostgreSQL or temporary demo storage.</td></tr>
+      </tbody>
+    </table>
+    <h3>Business rules</h3>
+    <div class="two-col">
+      <div class="tile"><strong>Seat identity</strong><p>A seat is unique within one showtime. The same seat label may be booked for a different showtime.</p></div>
+      <div class="tile"><strong>Seat limit</strong><p>A reservation can include up to four distinct seats. Duplicate seat codes are removed before validation.</p></div>
+      <div class="tile"><strong>Display price</strong><p>The interface estimates USD 14 per seat. No payment is collected and no financial record is written.</p></div>
+      <div class="tile"><strong>Demo mode</strong><p>Without DATABASE_URL, the app uses memory storage. Those bookings reset when the Node process restarts.</p></div>
+    </div>
+    <div class="footer"><span>CS-575 / Web Technologies</span><b>03</b></div>
+  </section>
+
+  <section class="page">
+    <div class="running"><b>03 / Technical design</b><span>Architecture and interface</span></div>
+    <p class="eyebrow">System architecture</p>
+    <h2>Small stack, clear boundaries</h2>
+    <p class="deck">The browser owns presentation and interaction; the Express server owns validation and transaction rules; PostgreSQL owns persistent booking state.</p>
+    <div class="flow"><span>Browser<br /><small>HTML / CSS / JS</small></span><i>&gt;</i><span>Express server<br /><small>REST endpoints</small></span><i>&gt;</i><span>PostgreSQL<br /><small>tables / transactions</small></span></div>
+    <table>
+      <thead><tr><th>Layer</th><th>Technology</th><th>Responsibility</th></tr></thead>
+      <tbody>
+        <tr><td>Client</td><td>HTML5, CSS3, vanilla JavaScript</td><td>Responsive cinematic UI, showtime and seat selection, API requests, status messages.</td></tr>
+        <tr><td>Application</td><td>Node.js 20+, Express 4</td><td>Static assets, JSON API, validation, error responses, PostgreSQL transaction lifecycle.</td></tr>
+        <tr><td>Database</td><td>PostgreSQL, node-postgres (pg)</td><td>Showtime catalog, reservations, unique seat ownership, durable commits.</td></tr>
+        <tr><td>Hosting</td><td>Render Web Service + Render Postgres</td><td>Public HTTPS endpoint, managed database, runtime environment variables.</td></tr>
+      </tbody>
+    </table>
+    <h3>REST API contract</h3>
+    <table>
+      <thead><tr><th>Method and path</th><th>Purpose</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td><code>GET /api/health</code></td><td>Identify backend mode</td><td><code>{ mode: "postgres" | "demo" }</code></td></tr>
+        <tr><td><code>GET /api/showtimes</code></td><td>List showtimes and availability</td><td>Array containing id, label, time, capacity, booked, available.</td></tr>
+        <tr><td><code>GET /api/showtimes/:id/seats</code></td><td>List reserved seat codes</td><td><code>{ reserved: ["A1", ...] }</code></td></tr>
+        <tr><td><code>POST /api/bookings</code></td><td>Create one reservation</td><td>201 plus bookingRef and seats; 400 invalid input; 409 conflict.</td></tr>
+      </tbody>
+    </table>
+    <h3>Booking request example</h3>
+    <pre>{
+  "showtimeId": "matinee",
+  "attendee": "Sample Guest",
+  "seats": ["B2", "B3"]
+}</pre>
+    <p class="small">The server returns a generic HTTP 500 response for unexpected internal errors and logs the error server-side.</p>
+    <div class="footer"><span>CS-575 / Web Technologies</span><b>04</b></div>
+  </section>
+
+  <section class="page">
+    <div class="running"><b>04 / Data design</b><span>PostgreSQL model</span></div>
+    <p class="eyebrow">Persistence model</p>
+    <h2>Two tables, one ownership rule</h2>
+    <p class="deck">The schema is created by the server at startup when DATABASE_URL is configured. Seed rows are inserted idempotently.</p>
+    <h3>showtimes</h3>
+    <table>
+      <thead><tr><th>Column</th><th>Type</th><th>Rule / purpose</th></tr></thead>
+      <tbody>
+        <tr><td><code>id</code></td><td>TEXT</td><td>Primary key; matinee, prime, or late.</td></tr>
+        <tr><td><code>label</code></td><td>TEXT</td><td>Human-readable showtime name.</td></tr>
+        <tr><td><code>time_label</code></td><td>TEXT</td><td>Displayed local time such as 16:30.</td></tr>
+        <tr><td><code>capacity</code></td><td>INTEGER</td><td>Must be greater than zero; currently 36 per screening.</td></tr>
+      </tbody>
+    </table>
+    <h3>bookings</h3>
+    <table>
+      <thead><tr><th>Column</th><th>Type</th><th>Rule / purpose</th></tr></thead>
+      <tbody>
+        <tr><td><code>id</code></td><td>BIGSERIAL</td><td>Primary key for each booked seat row.</td></tr>
+        <tr><td><code>booking_ref</code></td><td>UUID</td><td>Shared reference for all seats in one request.</td></tr>
+        <tr><td><code>showtime_id</code></td><td>TEXT</td><td>Foreign key to showtimes.</td></tr>
+        <tr><td><code>seat_code</code></td><td>TEXT</td><td>Seat label such as A1 or F6.</td></tr>
+        <tr><td><code>attendee</code></td><td>TEXT</td><td>Validated booking name, 2-50 characters.</td></tr>
+        <tr><td><code>created_at</code></td><td>TIMESTAMPTZ</td><td>Database-generated booking timestamp.</td></tr>
+      </tbody>
+    </table>
+    <div class="callout"><strong>Key database constraint:</strong> <code>UNIQUE (showtime_id, seat_code)</code> ensures one reservation row at most for each seat on each showtime. It still permits A1 at Matinee and A1 at Prime time.</div>
+    <h3>Transaction sequence</h3>
+    <div class="flow"><span>Validate request</span><i>&gt;</i><span>BEGIN</span><i>&gt;</i><span>Lock showtime</span><i>&gt;</i><span>Check seats</span><i>&gt;</i><span>Insert all</span><i>&gt;</i><span>COMMIT</span></div>
+    <p>If the showtime is invalid, a seat has already been booked, or an insert fails, the transaction is rolled back and no partial multi-seat booking is retained. The showtime row lock serializes booking attempts for the same screening.</p>
+    <h3>Relationship</h3>
+    <p><code>showtimes (1) ---- (many) bookings</code>. Each row in <code>bookings</code> represents one seat, while a shared <code>booking_ref</code> groups seats reserved together.</p>
+    <div class="footer"><span>CS-575 / Web Technologies</span><b>05</b></div>
+  </section>
+
+  <section class="page">
+    <div class="running"><b>05 / ACID behavior</b><span>Transaction properties</span></div>
+    <p class="eyebrow">Database concepts</p>
+    <h2>ACID, made observable</h2>
+    <p class="deck">The central learning outcome is connecting transaction guarantees to real ticket inventory behavior.</p>
+    <table>
+      <thead><tr><th>Property</th><th>Implementation in this project</th><th>How to demonstrate</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Atomicity</strong></td><td>All seats in one request are inserted inside a single BEGIN/COMMIT transaction. Errors trigger ROLLBACK.</td><td>Reserve multiple seats as one request. The transaction is designed so a failed insert cannot leave a partial booking.</td></tr>
+        <tr><td><strong>Consistency</strong></td><td>Server checks valid showtime, attendee length, 1-4 valid seats; database checks positive capacity, foreign key, and unique showtime-seat pair.</td><td>Try invalid input or inspect the unique constraint. Invalid state is rejected rather than committed.</td></tr>
+        <tr><td><strong>Isolation</strong></td><td><code>SELECT ... FOR UPDATE</code> locks a showtime row during check-and-insert; a unique constraint is a final race-condition guard.</td><td>Submit the same seat from two browser windows. One should succeed and the competing request should return HTTP 409.</td></tr>
+        <tr><td><strong>Durability</strong></td><td>After COMMIT, booking rows are stored in Render PostgreSQL rather than process memory.</td><td>Book a seat, refresh or restart the web service, then confirm the seat remains reserved.</td></tr>
+      </tbody>
+    </table>
+    <h3>Failure handling</h3>
+    <div class="two-col">
+      <div class="tile"><strong>Invalid request</strong><p>Returns HTTP 400 with a clear message. No transaction is committed.</p></div>
+      <div class="tile"><strong>Seat conflict</strong><p>Returns HTTP 409. The transaction is rolled back and the client is asked to select another seat.</p></div>
+      <div class="tile"><strong>Unexpected database error</strong><p>Attempts rollback, releases the pooled client, logs the underlying error, and returns a generic HTTP 500 response.</p></div>
+      <div class="tile"><strong>Startup failure</strong><p>If database initialization fails, the server logs the error and exits instead of reporting a false healthy state.</p></div>
+    </div>
+    <div class="callout"><strong>Important distinction:</strong> local demo mode mirrors the user flow but uses in-memory storage; it cannot demonstrate durable commits. Use the deployed PostgreSQL mode for persistence and database-isolation demonstrations.</div>
+    <div class="footer"><span>CS-575 / Web Technologies</span><b>06</b></div>
+  </section>
+
+  <section class="page">
+    <div class="running"><b>06 / Experience and assurance</b><span>Interface, safety, testing</span></div>
+    <p class="eyebrow">Quality attributes</p>
+    <h2>Designed to be tested</h2>
+    <p class="deck">A green cinematic visual system makes the event recognizable while keeping the seat map and booking controls usable.</p>
+    <h3>Interface and accessibility</h3>
+    <ul>
+      <li>Responsive glass-panel layout with high-contrast accent actions and visible seat states.</li>
+      <li>Distinct labels for available, selected, and reserved seats; keyboard focus outlines on interactive controls.</li>
+      <li>Accessible seat names and pressed/disabled state attributes for assistive technology.</li>
+      <li>Live status region announces reservation feedback; reduced-motion preferences are respected.</li>
+      <li>Locally hosted user-provided artwork is resized for the hero and page background; no movie image download is required at runtime.</li>
+    </ul>
+    <h3>Security and privacy</h3>
+    <ul>
+      <li>Database credentials are provided by server-side <code>DATABASE_URL</code>; never expose them in browser JavaScript or commit them to source control.</li>
+      <li>SQL queries use parameters for request data; Express JSON body size is limited to 10 KB.</li>
+      <li>Only the attendee name and seat reservation are collected. No payment, email, password, or account details are processed.</li>
+      <li>Use test names for a classroom demonstration. This prototype does not implement authentication, rate limiting, or a customer-facing cancellation flow.</li>
+    </ul>
+    <h3>Verification completed</h3>
+    <table>
+      <thead><tr><th>Check</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>Local booking flow</td><td><span class="check">Passed</span> Confirmation returned and reserved seat became disabled.</td></tr>
+        <tr><td>Competing same-seat requests</td><td><span class="check">Passed in demo mode</span> One request returned 201; the other returned 409.</td></tr>
+        <tr><td>Responsive layout</td><td><span class="check">Passed</span> Checked at 390 px viewport with no horizontal overflow.</td></tr>
+        <tr><td>Production startup</td><td><span class="check">Confirmed in Render logs</span> Service started in PostgreSQL mode and deploy succeeded.</td></tr>
+        <tr><td>Live database concurrency</td><td>Repeat the two-window collision test against the public service for a production-database demonstration.</td></tr>
+      </tbody>
+    </table>
+    <div class="warning"><strong>Testing note:</strong> the successful concurrent-request test performed during development used demo memory mode. Render logs confirm PostgreSQL mode, but the live database concurrency scenario should be retested after deployment.</div>
+    <div class="footer"><span>CS-575 / Web Technologies</span><b>07</b></div>
+  </section>
+
+  <section class="page">
+    <div class="running"><b>07 / Deployment and next steps</b><span>Operations</span></div>
+    <p class="eyebrow">Run and maintain</p>
+    <h2>From local run to live demo</h2>
+    <p class="deck">The same Node application supports a no-setup local demonstration and a persistent Render deployment.</p>
+    <h3>Local development</h3>
+    <pre>npm install
+npm start
+# Open http://localhost:3000</pre>
+    <p>Node.js 20 or newer is required. Without <code>DATABASE_URL</code>, the app uses memory mode and bookings reset whenever the process restarts.</p>
+    <h3>Render deployment</h3>
+    <table>
+      <thead><tr><th>Setting</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td>Repository</td><td>github.com/Aheed-Siddiqui-Official/Last-Seat</td></tr>
+        <tr><td>Branch</td><td><code>main</code></td></tr>
+        <tr><td>Build command</td><td><code>npm install</code></td></tr>
+        <tr><td>Start command</td><td><code>npm start</code></td></tr>
+        <tr><td>Database variable</td><td><code>DATABASE_URL</code> set to Render Postgres Internal Database URL.</td></tr>
+        <tr><td>Runtime port</td><td>Uses Render-provided <code>PORT</code>; local default is 3000.</td></tr>
+        <tr><td>Public application</td><td><code>https://last-seat-ef44.onrender.com</code></td></tr>
+      </tbody>
+    </table>
+    <p>Place the web service and database in the same Render region and use the internal URL. The server creates tables and seeds showtimes during startup. The external URL is for tools such as DBeaver; keep all connection URLs secret.</p>
+    <h3>Current limitations</h3>
+    <ul>
+      <li>One fictional event, three fixed showtimes, six-by-six seat map, and no administrative interface.</li>
+      <li>No account system, email confirmation, payment processing, refunds, or cancellation UI.</li>
+      <li>The USD 14 per-seat amount is illustrative, not a transaction.</li>
+      <li>Free Render web services may spin down when idle. The current Render database dashboard indicates the free database is scheduled to expire on January 12, 2027; verify the dashboard and upgrade or export data before expiry if needed.</li>
+    </ul>
+    <h3>Suggested future enhancements</h3>
+    <div class="roadmap">
+      <p><strong>Operations:</strong> event and showtime administration, capacity controls, and booking cancellation.</p>
+      <p><strong>Customer experience:</strong> email confirmation, booking lookup, and accessible seat-map improvements.</p>
+      <p><strong>Reliability:</strong> PostgreSQL integration tests, schema migrations, and backup/restore procedure.</p>
+      <p><strong>Production readiness:</strong> authentication, rate limiting, audit trail, payments, and observability.</p>
+    </div>
+    <div class="footer"><span>CS-575 / Web Technologies</span><b>08</b></div>
+  </section>
+</body>
+</html>
