@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101113" />
+    <meta name="description" content="Book your seat for Doomsday: a cinematic ACID ticket reservation demo." />
+    <title>DOOMSDAY | Last Seat Cinema</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="wordmark" href="#top" aria-label="Last Seat Cinema home"><span class="wordmark-mark">LS</span><span>LAST SEAT<span class="wordmark-sub">CINEMA / 01</span></span></a>
+        <div class="topbar-meta"><span class="live-dot"></span><span id="runtime-status">CONNECTING</span><span class="meta-divider"></span><span>FAN-MADE BOOKING DEMO</span></div>
+        <a class="top-link" href="#booking">RESERVE <span aria-hidden="true">↘</span></a>
+      </header>
+
+      <main id="top">
+        <section class="movie-hero" aria-labelledby="movie-title">
+          <div class="hero-image" aria-hidden="true"></div>
+          <div class="hero-grain" aria-hidden="true"></div>
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> THE FINAL SCREENING SERIES <span class="eyebrow-year">2026</span></p>
+            <h1 id="movie-title">DOOM<br /><span>SDAY</span></h1>
+            <div class="hero-bottom">
+              <div class="movie-facts"><span>SCI-FI / THRILLER</span><i></i><span>2H 18M</span><i></i><span>IMAX</span></div>
+              <p>When the lights go out, make sure your seat is yours.</p>
+            </div>
+          </div>
+          <div class="hero-stamp"><span>ONE NIGHT</span><strong>36</strong><span>SEATS PER SHOW</span></div>
+          <div class="hero-caption">A FICTIONAL EVENT · NOT AN OFFICIAL MOVIE OR TICKET SERVICE</div>
+        </section>
+
+        <section class="booking-section" id="booking" aria-labelledby="booking-title">
+          <div class="section-heading">
+            <div><p class="eyebrow section-kicker">01 / SELECT YOUR SHOW</p><h2 id="booking-title">Claim your place.</h2></div>
+            <p class="demo-note" id="demo-note" hidden>DEMO MODE · BOOKINGS RESET WHEN THE SERVER RESTARTS</p>
+          </div>
+
+          <div class="showtime-list" id="showtime-list" aria-label="Available showtimes"></div>
+
+          <div class="booking-grid">
+            <section class="seat-panel glass-panel" aria-labelledby="seats-title">
+              <div class="panel-heading"><div><p class="eyebrow">02 / CHOOSE YOUR SEATS</p><h3 id="seats-title">The auditorium</h3></div><span class="capacity-label" id="availability">LOADING SEATS</span></div>
+              <div class="screen-wrap"><div class="screen-glow"></div><div class="screen"></div><span>SCREEN</span></div>
+              <div class="seat-map" id="seat-map" aria-label="Seat map"></div>
+              <div class="seat-legend"><span><i class="legend-seat available-seat"></i>Available</span><span><i class="legend-seat selected-seat"></i>Selected</span><span><i class="legend-seat reserved-seat"></i>Reserved</span></div>
+            </section>
+
+            <aside class="order-panel glass-panel" aria-labelledby="order-title">
+              <div class="panel-heading"><div><p class="eyebrow">03 / YOUR RESERVATION</p><h3 id="order-title">Make it count.</h3></div><span class="ticket-icon" aria-hidden="true">01</span></div>
+              <div class="order-show"><span class="order-label">SCREENING</span><strong id="selected-show-label">Matinee · 16:30</strong><span class="order-sub">Doomsday · Hall 01</span></div>
+              <div class="order-seats"><span class="order-label">YOUR SEATS</span><strong id="selected-seats">Choose seats to begin</strong></div>
+              <label class="name-label" for="attendee">BOOKING NAME</label>
+              <input id="attendee" name="attendee" type="text" maxlength="50" autocomplete="name" placeholder="Name on reservation" />
+              <div class="order-total"><span>DEMO TOTAL</span><strong id="total">$0</strong><small>USD · no payment collected</small></div>
+              <button class="reserve-button" id="reserve-button" type="button" disabled><span>RESERVE SEATS</span><span aria-hidden="true">↗</span></button>
+              <p class="reservation-message" id="reservation-message" role="status" aria-live="polite"></p>
+              <p class="transaction-note"><span class="transaction-dot"></span> Reservation is committed as one database transaction.</p>
+            </aside>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer"><span>LAST SEAT CINEMA</span><span>ONE LAST SEAT. ZERO DOUBLE BOOKINGS.</span><span>ACID DEMO / 2026</span></footer>
+    </div>
+  </body>
+</html>
